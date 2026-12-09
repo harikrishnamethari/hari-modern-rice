@@ -1,166 +1,106 @@
-@import "../../.cache/wal/colors-waybar.css"; /* Bu ana pywal dosyan */
-/* ============================================================
-   1. ANA PANEL (Dış Çerçeve)
-   ============================================================ */
+@import "colors-matugen.css";
+
+* {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+}
+
 .control-center {
-    background-color: rgb(0, 0, 0);
-    border: 2px solid @color9; /* Vurgu rengin @color9 oldu! 🔴 */
-    border-radius: 25px;
-    margin: 15px;
-    padding: 15px;
+    background-color: alpha(@bg, 0.94);
+    border: 2px solid @accent;
+    border-radius: 18px;
+    margin: 8px;
+    padding: 12px;
+    color: @fg;
 }
 
-/* ============================================================
-   2. ÜST BUTONLAR (Dar ve Simetrik Dizilim) 📏
-   ============================================================ */
 .widget-buttons-grid {
-    background-color: rgba(255, 255, 255, 0.05);
-    border: 2px solid @color9;
-    border-radius: 10px;
-    padding: 10px;
-    margin: 10px 5px;
-}
-
-.widget-buttons-grid button:hover {
-    color: @color9;
-    background: transparent; /* Arka planın değişmemesi için sabit tutuyoruz */
-}
-
-.widget-buttons-grid > box {
-    justify-content: center; /* Merkeze toplamayı zorla */
+    background-color: @bg_alt;
+    border: 1px solid @accent;
+    border-radius: 12px;
+    padding: 8px;
+    margin: 4px 0 10px 0;
 }
 
 .widget-buttons-grid button {
     background: transparent;
-    color: #ffffff;
-    font-size: 18px;
-    padding: 10px;
-    /* Boşluğu 5px'e düşürdüm ki hepsi merkeze yakın toplansın */
-    margin: 0 19px;
-    transition: all 0.3s ease;
-    box-shadow: none;
-    border: none;
+    color: @fg;
+    font-size: 16px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
 }
 
-/* Çöp kutusu ikonunu sağa yasla ve rengini ayarla */
-.widget-title > box > button {
-    color: @color9;
+.widget-buttons-grid button:hover {
+    background-color: @accent;
+    color: @on_accent;
+}
+
+.widget-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: @fg;
+    margin: 6px 4px;
+}
+
+.widget-title > button {
+    color: @accent;
     background: transparent;
+    border-radius: 8px;
+    padding: 2px 8px;
 }
 
+.widget-title > button:hover {
+    background-color: @accent;
+    color: @on_accent;
+}
 
-
-/* DND (DO NOT DISTURB) */
 .widget-dnd {
-  margin: 10px 6px;
+    margin: 6px 4px;
+    font-size: 13px;
+    color: @fg;
 }
 
 .widget-dnd > switch {
-  background: alpha(@111111, 1.0);
-  border-radius: 14px;
-  padding: 2px;
+    background: @bg_alt;
+    border-radius: 12px;
+    border: 1px solid @accent;
 }
 
 .widget-dnd > switch:checked {
-  background: @color9; /* İŞTE RENK BURADAN GELİYOR! */
+    background: @accent;
 }
 
 .widget-dnd > switch slider {
-  background: #111111;
-  border-radius: 10px;
-}
-
-/* ============================================================
-   5. BİLDİRİM KATİLİ (O GRİDEN KURTULUŞ) ⚔️
-   ============================================================ */
-
-/* Her şeyi, ama HER ŞEYİ sıfırlıyoruz */
-.widget-notifications,
-.control-center-list,
-.control-center-list-row,
-.notification-row,
-.notification-background,
-.notification,
-.notification-content,
-.notification-group,
-.notification-group-headers {
-    all: unset;
-    background: transparent !important; /* Aralardan sızan o griyi burada boğuyoruz */
-    box-shadow: none !important;
-    border: none !important;
-    outline: none !important;
-}
-
-.notification-row {
-    margin: 8px;
-}
-
-.notification-background {
-    background-color: rgba(0, 0, 0, 0.90);
-    border: 2px solid @color9;
-    border-radius: 20px;
-    color: @color9;
-    padding: 12px;
-}
-
-.summary { 
-    font-size: 16px; 
-    color: #ffffff; 
-}
-
-.body { 
-    font-size: 14px; 
-    color: #ffffff; 
-}
-
-
-
-
-/* Yazıların düzgün görünmesi için hiyerarşiyi kuralım */
-.summary {
-    display: block;
-    font-weight: 800;
-    font-size: 1rem;
-    color: @color9 !important;
-    margin-bottom: 4px;
-}
-
-.body {
-    display: block;
-    font-size: 0.85rem;
-    color: #ffffff !important;
-}
-
-/* Resim ayarı */
-.image {
-    margin: 5px 15px 5px 0px;
+    background: @fg;
     border-radius: 10px;
 }
 
-/* Gruplanmış bildirimlerin (Hyprshot gibi) başlığı */
-.notification-group-headers {
-    display: block;
-    margin: 5px 10px;
-    font-weight: bold;
-    color: #ffffff;
+.notification-row {
+    margin: 6px 0;
 }
 
-/* ============================================================
-  4. BİLDİRİM YAZILARI VE DND
-   ============================================================ */
-.widget-title, .widget-dnd {
-    font-size: 20px;
-    color: #ffffff;
-    margin: 1px 1px;
+.notification-background {
+    background-color: alpha(@bg, 0.95);
+    border: 2px solid @accent;
+    border-radius: 14px;
+    color: @fg;
+    padding: 10px;
 }
 
-/* ============================================================
-   3. MEDIA PLAYER (MPRIS) - SABİT GENİŞLİK 📏
-   ============================================================ */
+.summary {
+    font-size: 13px;
+    font-weight: 800;
+    color: @accent;
+}
+
+.body {
+    font-size: 12px;
+    color: @fg;
+}
+
 .widget-mpris {
-    min-width: 200px; /* Panelin genişliğine yakın bir değer 📦 */
-    background: transparent !important;
-    padding: -5px;
-    margin: 0px;
-
-
+    background-color: @bg_alt;
+    border-radius: 12px;
+    padding: 6px;
+    margin: 6px 0;
+}

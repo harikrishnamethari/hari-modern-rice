@@ -1,0 +1,28 @@
+@import "colors-matugen.rasi"
+@import "config.rasi"
+
+window {
+    width: 780px;
+}
+
+listview {
+    columns: 3;
+    lines: 2;
+    spacing: 10px;
+}
+
+element {
+    orientation: vertical;
+    padding: 8px;
+    border-radius: 10px;
+}
+
+element-icon {
+    size: 160px;
+    horizontal-align: 0.5;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    padding: 4px 0 0 0;
+}

@@ -1,132 +1,153 @@
 {
-    /* * 🌌 L€yzS Ricing - Waybar Configuration 🌌
-     * 🛠️  Architected by L€yzS
-     * 🖥️  Output: DP-1 | Setup: Floating Top Bar
-     */
-
-    "reload_config_on_change": false,
-    "reload_style_on_change": true,
     "layer": "top",
-    "output": "DP-1",
     "position": "top",
-    "height": 38,
-    "margin-top": -27,
-    "margin-left": 50,
-    "margin-right": 50,
-    "spacing": 10,
-    "mod": "dock",
-    "exclusive": false,
-    "passthrough": false,
-    "gtk-layer-shell": true,
+    "height": 34,
+    "margin-top": 6,
+    "margin-left": 12,
+    "margin-right": 12,
+    "spacing": 6,
+    "reload_style_on_change": true,
 
-    /* [TR] Modül Dizilimleri / [EN] Module Layouts */
-    "modules-left": ["clock", "pulseaudio", "custom/media"],    
-    "modules-center": ["hyprland/workspaces"],
+    "modules-left": [
+        "clock",
+        "pulseaudio",
+        "pulseaudio#microphone",
+        "backlight",
+        "custom/profile"
+    ],
+
+    "modules-center": [
+        "hyprland/workspaces"
+    ],
+
     "modules-right": [
-        "tray", 
-        "cpu", 
-        "memory", 
-        "custom/separator", 
-        "custom/headset", 
-        "custom/notification", 
+        "tray",
+        "cpu",
+        "memory",
+        "network",
+        "battery",
+        "custom/notification",
         "custom/power"
     ],
 
-    /* [TR] Saat ve Tarih / [EN] Clock & Date */
     "clock": {
-        "format": " {:%H:%M:%S %p}",
-        "interval": 1
+        "format": "󰥔 {:%a %d %b %H:%M}",
+        "interval": 30,
+        "tooltip-format": "<tt>{calendar}</tt>"
     },
 
-    /* [TR] Ses Kontrolü / [EN] Audio Control */
     "pulseaudio": {
         "format": "{icon} {volume}%",
-        "format-muted": "",
-        "format-icons": { "default": ["", "", ""] },
-        "on-click": "pavucontrol"
+        "format-muted": "󰝟 Mute",
+        "format-icons": {
+            "headphone": "󰋋",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "kitty --class floating-tui --title wiremix -e wiremix",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step": 5
     },
 
-    /* [TR] Çalışma Alanları / [EN] Workspaces */
+    "pulseaudio#microphone": {
+        "format": "{format_source}",
+        "format-source": "󰍬",
+        "format-source-muted": "󰍭",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "tooltip-format": "Microphone: {source_volume}%"
+    },
+
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{icon} {percent}%",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "on-scroll-up": "brightnessctl -d intel_backlight set 5%+",
+        "on-scroll-down": "brightnessctl -d intel_backlight set 5%-"
+    },
+
+    "custom/profile": {
+        "exec": "~/.config/hypr/scripts/profile-status.sh",
+        "return-type": "json",
+        "interval": 10,
+        "signal": 8,
+        "on-click": "~/.config/hypr/scripts/profile-switch.sh toggle"
+    },
+
     "hyprland/workspaces": {
         "format": "{name}",
         "on-click": "activate",
         "persistent-workspaces": {
-            "1": [], "2": [], "3": [], "4": []
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": []
         }
     },
 
-    /* [TR] Sistem Tepsisi / [EN] System Tray */
     "tray": {
-        "icon-size": 16,
-        "spacing": 10
+        "icon-size": 15,
+        "spacing": 8
     },
 
-    /* [TR] İşlemci Kullanımı / [EN] CPU Usage */
     "cpu": {
-        "interval": 1,
+        "interval": 3,
         "format": " {usage}%",
-        "on-click": "tilix -e btop"
+        "on-click": "kitty --title btop -e btop"
     },
 
-    /* [TR] Bellek Kullanımı / [EN] Memory Usage */
     "memory": {
-        "interval": 1, 
-        "format": "  {used:0.1f}G/{total:0.1f}G", 
-        "on-click": "tilix -e btop"
+        "interval": 5,
+        "format": " {used:0.1f}G",
+        "tooltip-format": "{used:0.1f} GiB / {total:0.1f} GiB ({percentage}%)",
+        "on-click": "kitty --title btop -e btop"
     },
 
-    /* [TR] Ayırıcı Çizgi / [EN] Visual Separator */
-    "custom/separator": { "format": "|" },
-
-    /* [TR] Arctis Nova 5 Pil Göstergesi / [EN] Arctis Nova 5 Battery Indicator */
-    "custom/headset": {
-        "format": "󰋋 {icon} {text}%",
-        "format-icons": ["", "", "", "", ""],
-        "return-type": "json",
-        "exec": "val=$(headsetcontrol -b | grep -oP 'Level: \\K\\d+'); if [ -z \"$val\" ]; then echo '{\"text\": \"0\", \"percentage\": 0}'; else echo \"{\\\"text\\\": \\\"$val\\\", \\\"percentage\\\": $val}\"; fi",
-        "interval": 30,
-        "tooltip": true,
-        "tooltip-format": "SteelSeries Arctis Nova 5",
-        "on-click": "headsetcontrol -b"
+    "network": {
+        "interval": 5,
+        "format-wifi": "󰖩 {signalStrength}%",
+        "format-ethernet": "󰈀 ETH",
+        "format-disconnected": "󰖪 Off",
+        "tooltip-format-wifi": "{essid} ({ipaddr}/{cidr})",
+        "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}",
+        "on-click": "~/.config/hypr/scripts/rofi-wifi.sh"
     },
 
-    /* [TR] Bildirim Merkezi (SwayNC) / [EN] Notification Center (SwayNC) */
+    "battery": {
+        "interval": 10,
+        "states": {
+            "warning": 20,
+            "critical": 10
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "󰚥 {capacity}%",
+        "format-icons": ["󰂎", "󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
+        "tooltip-format": "{timeTo} ({power:.1f}W)"
+    },
+
     "custom/notification": {
         "tooltip": false,
         "format": "{icon}",
         "format-icons": {
-            "notification": "<span foreground='red'><sup></sup></span>",
-            "none": "",
-            "dnd-notification": "<span foreground='red'><sup></sup></span>",
-            "dnd-none": "",
-            "inhibited-notification": "<span foreground='red'><sup></sup></span>",
-            "inhibited-none": "",
-            "dnd-inhibited-notification": "<span foreground='red'><sup></sup></span>",
-            "dnd-inhibited-none": ""
-        }, 
+            "notification": "󰂚<span foreground='@urgent'><sup></sup></span>",
+            "none": "󰂚",
+            "dnd-notification": "󰂛<span foreground='@urgent'><sup></sup></span>",
+            "dnd-none": "󰂛",
+            "inhibited-notification": "󰂚<span foreground='@urgent'><sup></sup></span>",
+            "inhibited-none": "󰂚",
+            "dnd-inhibited-notification": "󰂛<span foreground='@urgent'><sup></sup></span>",
+            "dnd-inhibited-none": "󰂛"
+        },
         "return-type": "json",
-        "exec-if": "which swaync-client",
+        "exec-if": "command -v swaync-client",
         "exec": "swaync-client -swb",
         "on-click": "swaync-client -t -sw",
         "on-click-right": "swaync-client -d -sw",
         "escape": true
-    }, 
-
-    /* [TR] Güç Menüsü (Wlogout) / [EN] Power Menu (Wlogout) */
-    "custom/power": {
-        "format": "⏻",
-        "on-click": "wlogout -b 5 -c 0 -p layer-shell",
-        "tooltip": false
     },
 
-    /* [TR] Medya Oynatıcı Kontrolü / [EN] Media Player Control */
-    "custom/media": {
-        "format": "<span color='#1DB954'></span>  {}", 
-        "max-length": 40,
-        "interval": 1,
-        "exec": "playerctl metadata --format '{{ artist }} - {{ title }}'",
-        "on-click": "playerctl play-pause",
-        "on-scroll-up": "playerctl next",
-        "on-scroll-down": "playerctl previous"
+    "custom/power": {
+        "format": "⏻",
+        "on-click": "~/.config/hypr/scripts/rofi-power.sh",
+        "tooltip": false
     }
 }

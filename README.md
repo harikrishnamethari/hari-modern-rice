@@ -1,101 +1,39 @@
-<h3 align="center">🚀 By-LeyzS Arch + Hyprland Dotfiles (V2.0) 🏁</h3>
+# Modernized Arch + Hyprland Dotfiles (By-LeyzS Fork)
 
-<p align="center">
-  <img src="ss.png" alt="preview" width="800"/>
-</p>
-🚨 IMPORTANT: MUST INSTALL FIRST
+A modernized, keyboard-first, native-Lua **Hyprland `0.57.2`** rice built for a **Dell Inspiron 15 3520** (Intel Core i5-1235U, Intel UHD `i915`, `eDP-1` 1920x1080@120Hz @ 1.5x scale), preserving the dynamic wallpaper-derived aesthetic of the original [By-LeyzS Arch Hyprland Dotfiles](https://github.com/L3yzs/By-LeyzS-Arch-Hyprland-Dotfiles).
 
-> ⚠️ **Before copying the files, you MUST install these packages!**  
-> Otherwise, the system will NOT work properly.
+## Highlights
+- **100% Native Hyprland Lua (`0.57.2`):** Modular architecture under `.config/hypr/modules/`.
+- **Dynamic Colors (`matugen`) + Static Fallback:** Generates coordinated themes for Hyprland, Waybar, Rofi, SwayNC, Kitty, Hyprlock, and GTK3/4 with **Tokyo Night** fallback.
+- **Unified Wayland Stack:** `awww` (wallpaper), `rofi` (launcher, wallpaper thumbnails, clipboard, Wi-Fi, quick settings, power menu), `hyprshutdown`, `waybar`, `swaync`, `hyprlock`, `hypridle`, `hyprsunset`, `hyprshot`, `hyprpicker`, `wiremix`.
+- **Two Laptop Profiles (`SUPER + SHIFT + B`):**
+  - **Aesthetic (`120 Hz`):** Smooth animations, blur, shadows, translucent Kitty, `awww` transitions.
+  - **Battery (`60.01 Hz`):** Reduced blur/shadows/animations, static wallpaper, `power-saver` profile.
+- **Terminal-Centered Workflow:** Kitty, Bash + Starship + Fzf + Zoxide, Neovim (minimal Lua), Yazi, Tmux, Btop, Lazygit.
 
----
-
-### ⚙️ **What You Need To Download**
-```bash
-waybar wofi wlogout kitty fastfetch swww swaync hyprlock pywal16 mpvpaper grimblast
-```
-## 🖼️ **WALLPAPER MANAGEMENT**
-
-- 🎨 **Static Picker (WIN + W)**  
-  → Pick an image from menu  
-  → Folder: `~/.config/wallpapers`
-
-- 🎲 **Randomizer (WIN + R)**  
-  → Picks a random wallpaper automatically  
-
-- 🎥 **Start Live Wallpaper (WIN + ALT + K)**  
-  → Starts `.mp4` video wallpapers  
-  → Folder: `~/.config/Live Wallpapers`
-
-- 🔁 **Switch Live Wallpaper (WIN + K)**  
-  → Smoothly switches between wallpapers  
-
-- ⚡ **Mode Switching**  
-  → Using `WIN + W` **automatically stops video wallpaper**
-
----
-
-## 🖥️ **MONITOR SETTINGS (VERY IMPORTANT)**
-
-> ⚠️ **Default monitor = `DP-1`**
-
-If you have problems (black screen / Waybar issues):
-
-1. Run:
+## Quick Start
+1. Review [PACKAGES.md](PACKAGES.md) and install the required official Arch packages.
+2. Preview deployment without modifying your system:
    ```bash
-   hyprctl monitors
+   ./deploy.sh --dry-run
    ```
-2. Find your monitor name (example: `HDMI-A-1`)  
-3. Open:
+3. Deploy (creates timestamped backups in `~/.local/state/rice/backups/`):
+   ```bash
+   ./deploy.sh
    ```
-   ~/.config/hypr/configs/monitors.conf
-   ```
-4. Replace:
-   ```
-   DP-1 → YOUR MONITOR NAME
+4. Roll back at any time:
+   ```bash
+   ./rollback.sh
    ```
 
----
+## Documentation
+- [AUDIT.md](AUDIT.md) — Audit of upstream repository issues
+- [MODERNIZATION.md](MODERNIZATION.md) — Component evaluation & architecture
+- [HARDWARE.md](HARDWARE.md) — Laptop hardware reference
+- [PACKAGES.md](PACKAGES.md) — Package manifest & install commands
+- [KEYBINDINGS.md](KEYBINDINGS.md) — Complete shortcut reference
+- [TESTING.md](TESTING.md) — Static validation & runtime checklist
+- [CHANGELOG.md](CHANGELOG.md) — Upstream changes
 
-## ⌨️ **KEYBINDINGS**
-
-- 🔒 **WIN + L** → Lock Screen  
-- 🔍 **WIN + A** → App Launcher  
-- ❌ **WIN + Q** → Close Window  
-- 🛸 **WIN + F** → Floating Mode  
-
-- 🔢 **WIN + 1 / 2 / 3 / 4** → Workspaces  
-- 🚚 **WIN + SHIFT + Number** → Move Window  
-
----
-
-## 🚀 **INSTALLATION**
-
-> 📌 **Follow these steps IN ORDER**
-
----
-
-### 📥 **1. Clone the Repository**
-```bash
-git clone https://github.com/L3yzs/By-LeyzS-Arch-Hyprland-Dotfiles.git
-cd By-LeyzS-Arch-Hyprland-Dotfiles
-```
-
----
-
-### 📂 **2. Copy Config Files**
-```bash
-cp -r .config/* ~/.config/
-```
-
----
-
-### 🪄 **3. Fix User Paths (IMPORTANT)**
-```bash
-find ~/.config/ -type f -exec sed -i "s/leyzs/$(whoami)/g" {} +
-```
-
-> ✨ This command automatically replaces `leyzs` with your username  
-> and fixes all paths so everything works correctly.
-
----
+## Attribution
+Originally inspired by and modernized from [L3yzs/By-LeyzS-Arch-Hyprland-Dotfiles](https://github.com/L3yzs/By-LeyzS-Arch-Hyprland-Dotfiles).

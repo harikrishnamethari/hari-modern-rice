@@ -1,0 +1,12 @@
+/* Tokyo Night static fallback (overwritten by Matugen on wallpaper change) */
+@define-color bg #1a1b26;
+@define-color bg_alt #24283b;
+@define-color bg_alpha rgba(26, 27, 38, 0.88);
+@define-color fg #c0caf5;
+@define-color fg_muted #a9b1d6;
+@define-color accent #7aa2f7;
+@define-color on_accent #1a1b26;
+@define-color accent_secondary #bb9af7;
+@define-color border_subtle #414868;
+@define-color warning #e0af68;
+@define-color urgent #f7768e;

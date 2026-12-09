@@ -1,0 +1,11 @@
+@import "colors-matugen.rasi"
+@import "config.rasi"
+
+window {
+    width: 340px;
+}
+
+listview {
+    lines: 5;
+    columns: 1;
+}

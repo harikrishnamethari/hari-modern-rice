@@ -1,0 +1,10 @@
+/* Tokyo Night static fallback (overwritten by Matugen on wallpaper change) */
+* {
+    bg: #1a1b26ee;
+    bg-alt: #24283bff;
+    fg: #c0caf5ff;
+    fg-muted: #a9b1d6ff;
+    accent: #7aa2f7ff;
+    on-accent: #1a1b26ff;
+    urgent: #f7768eff;
+}
